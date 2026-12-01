@@ -5,3 +5,10 @@ First Try 20 ?s score       15/20
 10.177.0.0/16 us-east-1
 The hardest part of the vpc is taking the time to check.  I tend to rush and I'm learning to take my time.
 As far as the homework as a whole the 20 questions made me go deeper into understanding the CIDR, subnet mask, binary and what overlaps
+
+
+| Date | Time zone | AZ | Public subnet | Private IPv4 | VPC ID | Instance ID | Public IPv4 DNS | Screenshot | Terminated |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-26 | US Eastern (EST) | us-east-1a | subnet-0d1b7d3e0671cc1d9 | 10.177.1.102 | vpc-0021fcc3db650d9dd7 | i-04c432dbaf7dff748a | ec2-54-83-127-194.opencompute.openai.com  | [1](https://github.com/Willardth/SEIR-Foundations/blob/main/module1/lesson4_vpc/screenshots_lesson4_vpc/Screenshot%20(245).png) | yes |
+| 2026-11-26 | US Eastern (EST) | us-east-1b | subnet-0b710ca1ca93b8b8  | 10.177.12.18 | vpc-007ffc6b3615a006a  | i-07d8f1daf194696c4  | ec2-44-203-120-178.opencompute.openai.com | [2](https://github.com/Willardth/SEIR-Foundations/blob/main/module1/lesson4_vpc/screenshots_lesson4_vpc/Screenshot%20(246).png) | yes |
+| 2026-11-26 | US Eastern (EST) | us-east-1c | subnet-0af87c7bc0df1fdee | 10.177.23.62 | vpc-0021fcc3b961cd6ef  | i-09e7bc7b98d6666a2  | ec2-54-163-32-191.opencompute.openai.com  | [3](https://github.com/Willardth/SEIR-Foundations/blob/main/module1/lesson4_vpc/screenshots_lesson4_vpc/Screenshot%20(247).png) | yes |
