@@ -1,0 +1,66 @@
+20 questions
+
+1. Convert 21 and 23 to binary. 21 = 00010101  23 = 00010111
+2. Identify the tier and AZ for 10.20.12.50.  Class A and zone b
+3. Calculate the mask, total addresses and AWS assignable addresses for /26.  255.255.255.192   64 addresses  and 59 available
+4. Does 10.20.13.0/24 overlap 10.20.0.0/20?   yes
+     I said no at first but I think I got it now.  The next available network would be 10.20.16.0
+5. Is 172.31.255.254 RFC 1918? yes What about 172.32.0.1? no   The first one falls in the range of 172.16.0.0 - 172.31.255.255  and the second is public.
+6. Why can an EC2 instance in a public subnet connect to a private Aurora instance without a NAT gateway?  It can if it is in the same vpc
+7. Divide 10.20.50.0/24 into four /26 networks.  10.20.50.0/26 10.20.50.64/26 10.20.50.128/26 10.20.50.192/26.
+
+8. Convert 192 to binary.  11000000
+
+9. Convert 00101101 to decimal.  .45
+
+10. How many total addresses are in a /28? How many can you actually use in an AWS subnet that size? 16 11
+
+11. The Class A private range is 10.0.0.0/8. What are its first and last addresses? Is 10.255.255.254 a private address? Is 11.0.0.1? Why or why not? 10.0.0.0 - 10.255.255.255  yes, no
+
+12. Write the /20 subnet mask in dotted decimal. Show the mask in binary first.    
+    11111111 11111111 11110000 00000000 255.255.240.0/20
+
+13. An instance has the address 10.20.37.200/22. What is the network address of its subnet, the last address, and the AWS usable range? How many AWS usable addresses is that? 10.20.36.0/22,  10.20.36.4/22 - 10.20.39.254/22, 1019
+
+14. Your VPC is 10.84.0.0/16. Which of these could be a subnet in it: a) 10.84.4.0/22, b) 10.84.6.0/23, c) 10.84.5.0/23, d) 10.85.0.0/24? For each one that can't, say why. Then: do any of the valid ones overlap each other? first 3 can be a subnet.  the last one is not in the network.  b and c overlap a 
+
+15. A team needs a subnet with at least 500 usable addresses in AWS. What is the smallest subnet (largest prefix number) that works? Show why one size smaller doesn't. 10.20.0.0/23 2^(32-23) = 2^9 = 512  If I go smaller it will only be 256
+
+16. Split 10.84.10.0/24 into 8 equal subnets. What prefix do they use? List all eight.
+      10.84.10.0/26
+      10.84.10.32/26
+      10.84.10.64/26
+      10.84.10.96/26
+      10.84.10.128/26 
+      10.84.10.160/26
+      10.84.10.192/26
+      10.84.10.224/26
+      
+
+17. A subnet mask is 255.255.255.224. What is the prefix (/?)? /27 How many total addresses? allows up to 32 addresses how many AWS usable? 
+
+18. Design under constraints. Your VPC is 10.50.0.0/16. You need 3 public subnets with at least 200 usable addresses each, and 6 private subnets with at least 1,000 usable addresses each, spread across 3 AZs. Give a CIDR for all nine. None may overlap, and each must start on a valid boundary for its size. Explain how you chose the sizes and the starting addresses.
+    10.50.0.0/24  10.50.4.0/24 10.50.8.0/24   10.50.0.0/22  10.50.4.0/22 10.50.8.0/22 10.50.20.0/22 10.50.24.0/22 10.50.28.0/22.  With a /24 it gives me 256 ips  with /22 it gives me 1024 ips.  I just needed to make sure they don't over lap.  I gave each subnet enough space to work.  I could have had my publics 0.255/24, 1.255/24, 2.255/24 but I wanted the uniformity of 0 being in zone a and 4 being in zone b and 8 being in zone c
+
+19. Which way does the packet go? A subnet's route table has three routes (below). For each destination, which route is used: a) 10.20.22.81, b) 10.30.4.4, c) 8.8.8.8, d) 10.99.0.5? Then answer: 0.0.0.0/0 matches every address, so why doesn't 10.20.22.81 go to the Internet Gateway? And what really happens to the packet in d)?
+    AWS always goes the most specific route
+
+    2. **a) 10.20.22.81 → local**  
+    Matches **10.20.0.0/16**, which is more specific than 0.0.0.0/0.
+    
+21. **b) 10.30.4.4 → pcx‑0abc**  
+    Matches **10.30.0.0/16**, so it goes over the peering connection.
+    
+22. **c) 8.8.8.8 → igw‑0abc**  
+    No 8.x.x.x route exists, so it falls back to **0.0.0.0/0**.
+    
+23. **d) 10.99.0.5 → igw‑0abc**  
+    10.99.0.5 does **not** match 10.20/16 or 10.30/16, so it also falls back to **0.0.0.0/0**.
+
+24. Don't collide with the office. Your company's on-premises network uses 10.0.0.0/12, and you're about to connect a new VPC to it over a VPN. Which of these VPC CIDRs are safe (no overlap): a) 10.20.0.0/16, b) 10.8.0.0/16, c) 10.15.0.0/16, d) 10.16.0.0/12? Prove every answer in binary, using the second octet. a 00001010.00010100.00000000.00000000  = 10.20.255.255
+                            b 00001010.00001000.00000000.00000000 =10.8.255.255
+                            c 00001010.00001111.00000000.00000000 = 10.15.255.255
+                            d 00001010.00010000.00000000.00000000 = 10.16.255.255
+
+
+10.0.0.0/12 - 10.15.255.255  A is outside of this range so it is safe.  B is in the range is unsafe.  C is unsafe because its in the range.  D is safe because it is outside of the range
