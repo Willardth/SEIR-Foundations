@@ -1,0 +1,35 @@
+Homework VPC
+
+Network 10.177.0.0/16
+
+Us-east-1
+
+Public
+
+A     10.177.1.0/24
+
+B      10.177.2.0/24
+
+C      10.177.3.0/24
+
+Private-1
+
+A      10.177.11.0/24
+
+B      10.177.12.0/24
+
+C      10.177.13.0/24
+
+Private-2
+
+A      10.177.21.0/24
+
+B      10.177.22.0/24
+
+C      10.177.23.0/24
+
+Per the homework assignment I made the network IP using my birth year and a slash 16  subnet mask with 9 total subnets.  
+I made 3 subnets using 1, 2, 3 in the 3rd octet in each address.  Each address is a public facing IP.  
+The remaining subnets(6) are private using, 11-13 in the third octet of private 1 and 21-23 in the third octet of private 2.  
+Addresses that end with 1 in the third octet are in Us-east-1a.  Addresses that end with 2 in the third octet are in Us-east-1b. 
+And Addresses that end with 3 in the third octet are in Us-east-1c.   We will have redundancy of the ec2 we created with one public and two private IPs in each zone.  
