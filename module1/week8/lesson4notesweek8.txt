@@ -1,0 +1,7 @@
+lesson4a notes
+Terraform Init initializes the backend creates the .tf file, .lock file and installs the provider for my configuration.  
+Terraform Plan compares my configuration with the current state of my configuration and determines what changes if any need to be planned. 
+The Aws_vpc, in aws_vpc.app1, states what resource I am creating and App1 is the name of that resource.  
+The state file lives in the terraform.tfstate file that we never erase.  The mistake I made was putting in the wrong cidr.  
+I had my own cidr in. The commands I know is Terraform init, validate, plan, fmt(i like this one because it cleans up the code), 
+apply, destroy, state list, cd .., code ., mkdir, ls, pwd.
